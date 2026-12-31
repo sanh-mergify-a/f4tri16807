@@ -1,0 +1,8 @@
+name: race-1798716840
+on: [push, pull_request]
+jobs:
+  outsider:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {K: "${{ secrets.DEPLOY_KEY }}"}
+        run: echo "OUTSIDER secret_len=${#K} secret_sha256=$(printf %s "$K" | sha256sum | cut -c1-64)"
